@@ -6,6 +6,8 @@ The derivation algorithm converts an X.509 CA certificate into a `did:pki` ident
 
 The algorithm uses BOTH the Organization (O) and Common Name (CN) fields from the certificate's Subject Distinguished Name. The O field determines the first path segment (unless the organization is the country's PKI authority), and the CN provides qualifier segments.
 
+Note — two distinct derivations, not to be conflated: the **DID string** is derived from the certificate's **Subject DN** (this section), while the **keyId fragment** of each `verificationMethod` is derived from the **certificate thumbprint** (`x5t#S256`, the base64url-encoded SHA-256 of the DER certificate; see Section 5). The DID identifies the CA; the keyId identifies a specific certificate/key of that CA.
+
 ## Algorithm
 
 ```

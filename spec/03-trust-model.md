@@ -54,7 +54,7 @@ A `did:pki` resolver is a service that mirrors national PKI publications and ser
 
 ### Resolver Integrity Verification
 
-Each DID Document MUST include a `fingerprint` field in `pkiMetadata.generations[]` containing the hash of the original X.509 certificate (SHA-256 recommended; SHA-1 acceptable when the national PKI publishes only SHA-1 thumbprints). This allows a verifier to independently confirm the mapping:
+Each DID Document MUST include a `fingerprint` field in `pkiMetadata.generations[]` containing the SHA-256 hash of the original X.509 certificate (SHA-1 MUST NOT be used in this version). The base64url form of the same SHA-256 digest is also carried as the `x5t#S256` member of each `verificationMethod`. This allows a verifier to independently confirm the mapping:
 
 1. Resolve `did:pki:cr:sinpe:persona-fisica` from any resolver
 2. Extract the `fingerprint` and `fingerprintAlgorithm` from `pkiMetadata.generations[]`
