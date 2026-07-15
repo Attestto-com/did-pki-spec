@@ -6,7 +6,7 @@ A `did:pki` resolver is a mirror of national PKI publications — it does not cr
 
 ### Certificate Fingerprint Verification
 
-Every DID Document includes the `fingerprint` of the original X.509 certificate in `pkiMetadata.generations[].fingerprint`, along with a `fingerprintAlgorithm` field indicating the hash algorithm used (SHA-256 recommended; SHA-1 acceptable when the national PKI publishes only SHA-1 thumbprints). A verifier can independently:
+Every DID Document includes the `fingerprint` of the original X.509 certificate in `pkiMetadata.generations[].fingerprint`, along with a `fingerprintAlgorithm` field indicating the hash algorithm used (`sha-256` is the only permitted value in this version; SHA-1 MUST NOT be used). A verifier can independently:
 
 1. Download the CA certificate from the national PKI's official repository;
 2. Compute the hash using the algorithm specified in `fingerprintAlgorithm`;

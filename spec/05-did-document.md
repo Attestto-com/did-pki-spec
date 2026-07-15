@@ -29,11 +29,11 @@ A `did:pki` DID Document represents a Certificate Authority within a national PK
         "n": "...",
         "e": "AQAB",
         "alg": "RS256",
-        "x5t": "b04839cecfc73d5fb0db8da4d0613d690f604cb7"
+        "x5t#S256": "OtPATwbgzMPtjxy6d38e2YWwmt_86c_BixjKH5Ud-e0"
       }
     },
     {
-      "id": "did:pki:cr:sinpe:persona-fisica#key-2026",
+      "id": "did:pki:cr:sinpe:persona-fisica#key-2019",
       "type": "JsonWebKey2020",
       "controller": "did:pki:cr:sinpe:persona-fisica",
       "publicKeyJwk": {
@@ -41,13 +41,13 @@ A `did:pki` DID Document represents a Certificate Authority within a national PK
         "n": "...",
         "e": "AQAB",
         "alg": "RS256",
-        "x5t": "d1dfd32ba8977afcc7976e9a36ef5289faddf122"
+        "x5t#S256": "WOB_2K5-bJEAragXITImcX8hI8jSPQeKC9dYvr_WcaU"
       }
     }
   ],
   "assertionMethod": [
     "did:pki:cr:sinpe:persona-fisica#key-2023",
-    "did:pki:cr:sinpe:persona-fisica#key-2026"
+    "did:pki:cr:sinpe:persona-fisica#key-2019"
   ],
   "service": [
     {
@@ -87,20 +87,20 @@ A `did:pki` DID Document represents a Certificate Authority within a national PK
     "generations": [
       {
         "keyId": "#key-2023",
-        "notBefore": "2023-01-15T00:00:00Z",
-        "notAfter": "2031-01-15T23:59:59Z",
-        "serialNumber": "4e00000002738de677fe8e6840000000000002",
-        "fingerprint": "b04839cecfc73d5fb0db8da4d0613d690f604cb7",
-        "fingerprintAlgorithm": "sha-1",
+        "notBefore": "2023-01-28T19:54:14.000Z",
+        "notAfter": "2031-01-28T20:04:14.000Z",
+        "serialNumber": "4b000000070070bff1d8840e7e000000000007",
+        "fingerprint": "3ad3c04f06e0ccc3ed8f1cba777f1ed985b09adffce9cfc18b18ca1f951df9ed",
+        "fingerprintAlgorithm": "sha-256",
         "status": "active"
       },
       {
-        "keyId": "#key-2026",
-        "notBefore": "2026-02-01T00:00:00Z",
-        "notAfter": "2034-02-01T23:59:59Z",
-        "serialNumber": "4e00000006e605fb3f791d077f000000000006",
-        "fingerprint": "d1dfd32ba8977afcc7976e9a36ef5289faddf122",
-        "fingerprintAlgorithm": "sha-1",
+        "keyId": "#key-2019",
+        "notBefore": "2019-12-20T21:54:01.000Z",
+        "notAfter": "2027-12-20T22:04:01.000Z",
+        "serialNumber": "4b00000005dbfe03b535751ac3000000000005",
+        "fingerprint": "58e07fd8ae7e6c9100ada817213226717f2123c8d23d078a0bd758bebfd671a5",
+        "fingerprintAlgorithm": "sha-256",
         "status": "active"
       }
     ]
@@ -129,7 +129,7 @@ A `did:pki` DID Document represents a Certificate Authority within a national PK
         "n": "...",
         "e": "AQAB",
         "alg": "RS256",
-        "x5t": "68a24d2b2cb5c4ce9fe300e3b6fcd1dfeeb9c311"
+        "x5t#S256": "_Z6nMJSOwlh1_TxKd4gV9X8iYfc5vomN1yD6LgfvfEI"
       }
     }
   ],
@@ -154,8 +154,8 @@ A `did:pki` DID Document represents a Certificate Authority within a national PK
         "notBefore": "2015-02-24T00:00:00Z",
         "notAfter": "2039-02-24T23:59:59Z",
         "serialNumber": "74b8cf638fab72bc46c1d2bacd00050c",
-        "fingerprint": "68a24d2b2cb5c4ce9fe300e3b6fcd1dfeeb9c311",
-        "fingerprintAlgorithm": "sha-1",
+        "fingerprint": "fd9ea730948ec25875fd3c4a778815f57f2261f739be898dd720fa2e07ef7c42",
+        "fingerprintAlgorithm": "sha-256",
         "status": "active"
       }
     ]
@@ -172,7 +172,7 @@ A `did:pki` DID Document represents a Certificate Authority within a national PK
 | `id` | The `did:pki` identifier |
 | `controller` | Parent CA's DID (root CAs are self-controlling) |
 | `alsoKnownAs` | OID arc and/or certificate download URL |
-| `verificationMethod` | CA public keys in JWK format (one per generation) |
+| `verificationMethod` | CA public keys in JWK format (one per generation). The `id` fragment and the `x5t#S256` member both carry the base64url-encoded SHA-256 thumbprint of the DER certificate (RFC 7517 §4.9 / RFC 7515 §4.1.8) |
 | `assertionMethod` | References to verification methods (CAs assert identity) |
 | `service` | CRL distribution points, OCSP responders, repository URLs |
 
@@ -248,6 +248,6 @@ Each generation represents a CA certificate with a specific validity period:
 | `notBefore` | datetime | Certificate validity start (ISO 8601) |
 | `notAfter` | datetime | Certificate validity end (ISO 8601) |
 | `serialNumber` | string | X.509 serial number (hex) |
-| `fingerprint` | string | Hex-encoded hash of DER-encoded certificate. SHA-256 RECOMMENDED; SHA-1 acceptable when the national PKI publishes only SHA-1 thumbprints. The `fingerprintAlgorithm` field indicates which was used. |
-| `fingerprintAlgorithm` | string | `sha-256` or `sha-1` (defaults to `sha-256` if omitted) |
+| `fingerprint` | string | Hex-encoded SHA-256 hash of the DER-encoded certificate, provided as an operator convenience (matches `openssl x509 -fingerprint -sha256`). The machine-readable form used for key lookup is the base64url `x5t#S256` member on the verificationMethod, not this field. SHA-1 MUST NOT be used in this version. |
+| `fingerprintAlgorithm` | string | `sha-256` (the only permitted value in this version; SHA-1 is removed) |
 | `status` | enum | `active`, `expired`, `revoked` |
