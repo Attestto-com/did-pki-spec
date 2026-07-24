@@ -38,6 +38,14 @@ did:pki:co:certicamara:raiz              → Colombia Certicámara Root CA
 did:pki:mx:sat:raiz                      → Mexico SAT Root CA
 ```
 
+## Implementation
+
+[Attestto Trust Directory](https://trust.attestto.org)
+
+
+<img width="1446" height="1031" alt="image" src="https://github.com/user-attachments/assets/59327f77-0a0e-480a-bb27-51963e81641f" />
+
+
 ## Table of Contents
 
 1. [Abstract](spec/01-abstract.md) — Problem statement, solution, design principles
